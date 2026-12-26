@@ -16,7 +16,7 @@ goto finish
 "%PY%" -B -X utf8 "%~dp0launcher.py" open
 :finish
 set "RC=%errorlevel%"
-if not "%RC%"=="0" echo 请检查 DSH 内置 Python 或安装 Python 3.11 及以上版本 https://www.python.org/downloads/windows/
+if "%RC%"=="9009" echo 请检查 DSH 内置 Python 或安装 Python 3.11 及以上版本 https://www.python.org/downloads/windows/
 if "%RC%"=="0" if "open"=="open" exit /b 0
 pause
 exit /b %RC%

@@ -7,6 +7,7 @@ import subprocess
 import sys
 import time
 import urllib.request
+import http.client
 import webbrowser
 from relay import ROOT
 from relay.runner import cli,FLAGS,status
@@ -47,8 +48,12 @@ def stop():
             raise ValueError('工作台有任务正在执行，请稍后退出') from exc
         for _ in range(40):
             time.sleep(.15)
-            if not running():
-                return
+            try:
+                if not running():
+                    return
+            except (ConnectionResetError,http.client.RemoteDisconnected):
+                # Windows may reset the last health probe while closing its listener.
+                continue
         raise ValueError('工作台正在退出，请稍后重试')
 
 

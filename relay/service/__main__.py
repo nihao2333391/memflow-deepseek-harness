@@ -242,8 +242,10 @@ class Handler(BaseHTTPRequestHandler):
                 if path=='stop':
                     if busy:
                         raise ValueError('正在处理，请完成后退出')
+                    self.send({'ok':True})
+                    self.wfile.flush()
                     threading.Thread(target=self.server.shutdown,daemon=True).start()
-                    return self.send({'ok':True})
+                    return
                 result=post(path,raw)
         elif path.startswith('image/'):
             if h.get('Sec-Fetch-Site')!='same-origin':
