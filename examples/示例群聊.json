@@ -1,0 +1,52 @@
+{
+  "account": "demo-me",
+  "conversation": {
+    "username": "example-club@chatroom",
+    "name": "虚构示例 · 周末读书会"
+  },
+  "messages": [
+    {
+      "serverIdStr": "9001",
+      "createTime": 1767834090,
+      "senderUsername": "demo-lin",
+      "senderDisplayName": "小林",
+      "isSent": false,
+      "renderType": "text",
+      "content": "读书会报名表要加上参加场次和人数。"
+    },
+    {
+      "serverIdStr": "9002",
+      "createTime": 1767834180,
+      "senderUsername": "demo-me",
+      "senderDisplayName": "小禾",
+      "isSent": true,
+      "renderType": "text",
+      "content": "我来更新报名表，完成后发到群里。",
+      "quoteServerId": "9001",
+      "quoteContent": "读书会报名表要加上参加场次和人数。"
+    },
+    {
+      "serverIdStr": "9003",
+      "createTime": 1767920670,
+      "senderUsername": "demo-lin",
+      "senderDisplayName": "小林",
+      "isSent": false,
+      "renderType": "file",
+      "content": "这是两个场次的安排。",
+      "offlineMedia": [
+        {
+          "path": "media/sessions.txt"
+        }
+      ]
+    },
+    {
+      "serverIdStr": "9004",
+      "createTime": 1767920760,
+      "senderUsername": "demo-me",
+      "senderDisplayName": "小禾",
+      "isSent": true,
+      "renderType": "text",
+      "content": "需要再确认一下周日下午的座位数。"
+    }
+  ]
+}
